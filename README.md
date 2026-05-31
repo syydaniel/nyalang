@@ -30,16 +30,32 @@ Hello! I study water and plastic.
 
 ## Grammar
 
-Nya is analytic and isolating (no conjugation). The rules are few and regular:
+Nya has its **own word order**: it is verb-final (**SOV**) with postpositive case
+particles, so the structure does not follow English. A simple clause is:
+
+```
+Subject -re   [oblique phrases]   Object -o   Verb   nya.
+
+I study water in rivers.
+->  Mi re   waro ni   wa o   puwa   nya.
+   (I SUBJ  river in   water OBJ  study  PURR)
+```
+
+The rules are few and regular:
 
 | Feature | Rule | Example |
 | --- | --- | --- |
-| Indefinite article | `a` / `an` are dropped | "a cat" -> "mau" |
-| Definite article | `the` -> `na` | "the world" -> "na wora" |
-| Plural | suffix `-mi` on the noun | "system" `pirun` -> "systems" `pirunmi` |
-| Clause mood | a purr particle `nya` before a final `.` `!` `?` | "Mi puwa miru **nya**." |
-| Word order | follows the source (analytic) | subject verb object |
+| Word order | verb-final, SOV | "I love cats" -> "mi re maumi o newo nya" |
+| Subject / object | postpositive particles `-re` / `-o` | subject **re**, object **o** |
+| Prepositions | become **post**positions | "in rivers" -> "waro **ni**" |
+| Articles | `a` / `an` / `the` are all dropped | "the world" -> "wopo" |
+| Plural | suffix `-mi` on the noun | "cat" `mau` -> "cats" `maumi` |
+| Negation | prefix `ni-` on the verb | "do not study" -> "**ni**puwa" |
+| To be | dropped; predication is juxtaposition | "the cat is big" -> "mau wo" |
+| Clause mood | a purr particle `nya` closes a sentence | "... puwa **nya**." |
 | Unknown words | productive phonetic derivation (deterministic) | "retention" -> "nimromon" |
+
+Fragments with no verb (labels, names) keep simple analytic order.
 
 The fallback is deterministic: a given English word always derives the same Nya
 word, so the language is internally consistent even beyond the core lexicon.
