@@ -191,7 +191,7 @@
   <script type="module">
     import { word, analyze, translate, composeSound, ROOT_SOUND } from '../nya/nya.mjs';
     import { catSigil, renderCatText } from '../nya/script.mjs';
-    import { radicalsFor, RADICAL_GLOSSES, renderGlyph } from '../nya/logogram.mjs';
+    import { radicalsFor, hasCuratedMeaning, RADICAL_GLOSSES, renderGlyph } from '../nya/logogram.mjs';
 
     const $ = (id) => document.getElementById(id);
     let dir = 'en2nya'; // or nya2en
@@ -318,7 +318,7 @@
           ${rads.length ? `<div class="rd">${rads.join(' + ')}</div>` : ''}</div></div>`;
       }
       $('dict').innerHTML = html;
-      $('dcount').textContent = entries.length + ' words · ' + meaningful + ' with meaning';
+      $('dcount').textContent = entries.length + ' words · all with meaning · ' + curated + ' hand-curated';
       const apply = () => {
         const term = $('q').value.trim().toLowerCase(), m = $('meaningful').checked;
         document.querySelectorAll('#dict .word').forEach((e) => {
