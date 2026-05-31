@@ -116,8 +116,13 @@ university = place + see    microplastic = small + made + not + life
 journey = flow + self       hello = speak + feel
 ```
 
-Unknown words carry no forehead mark; their ears, eyes and whiskers still encode
-the sound. See [`nya/logogram.mjs`](nya/logogram.mjs).
+**Every** word carries a meaning. Over **520** words have a hand-curated
+composition (the examples above and hundreds more across body, kin, nature,
+animals, food, emotion, society and belief); any other word is decomposed
+automatically by `inferRadicals()` using Latin/Greek roots, derivational affixes,
+semantic fields, and a sound-symbolism fallback, so it always gets a forehead
+mark too. `hasCuratedMeaning(word)` tells the two apart. See
+[`nya/logogram.mjs`](nya/logogram.mjs).
 
 ## The cat-alphabet (for names)
 
