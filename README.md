@@ -150,6 +150,28 @@ spelled in the cat-alphabet (the NyaGlyph font), a separate register, the way
 mixed scripts use a syllabary for foreign names. Hover any glyph to read its
 romanized Nya. One system, used everywhere from headings to body text.
 
+## Numbers: a cat has four paws, so Nya counts in base 4
+
+Nya is **quaternary**. Each digit (0-3) is one paw holding 0 to 3 toe-beans, and a
+number is a row of paws (most significant on the left). Spoken digits are
+`pim wun nyu pri` (0 1 2 3):
+
+```
+1 = wun          4 = wun-pim      (1,0)
+2 = nyu          6 = wun-nyu      (1,2)
+3 = pri          9 = nyu-wun      (2,1)
+```
+
+`numberToNya(n)` gives the spoken form; in the cat script a number renders as
+paw-print glyphs. It is a real positional base-4 system, not a tally.
+
+## Sound symbolism
+
+The vowel of a root leans on its meaning: **small / self** ride the high front
+vowel *i* (`mi` self, `pi` small, `wi` see), **big / open** ideas take the back
+round *o/a* (`wo` big, `wa` water, `po` place). So a word often *sounds* like its
+size, and the cat-sigil's eyes (which encode that vowel) echo it.
+
 ## Culture
 
 Nya is cat-centred. Its radicals are the things that matter to a cat: *self,
