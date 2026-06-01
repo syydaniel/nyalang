@@ -116,7 +116,7 @@ university = place + see    microplastic = small + made + not + life
 journey = flow + self       hello = speak + feel
 ```
 
-**Every** word carries a meaning. Over **520** words have a hand-curated
+**Every** word carries a meaning. Over **770** words have a hand-curated
 composition (the examples above and hundreds more across body, kin, nature,
 animals, food, emotion, society and belief); any other word is decomposed
 automatically by `inferRadicals()` using Latin/Greek roots, derivational affixes,
