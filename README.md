@@ -10,8 +10,7 @@ extracted here as a standalone language system.
 
 ![Nya: every word is one cat-sigil](demo/preview-sigils.png)
 
-**[Open the translator station](demo/translate.html)**: a fancy, self-contained
-page that translates English to Nya (and back), renders each word as a cat-sigil,
+**[Open the translator station](demo/translate.html)**: a single HTML page that translates English to Nya (and back), renders each word as a cat-sigil,
 breaks every word down, reads it aloud, and includes the full dictionary and a
 "learn the cats" guide.
 
@@ -153,7 +152,7 @@ So *miru* "water" is a cat with m ears, "i" eyes, two whiskers and a little wave
 on its forehead. Proper nouns and names are not turned into sigils: they stay
 spelled in the cat-alphabet (the NyaGlyph font), a separate register, the way
 mixed scripts use a syllabary for foreign names. Hover any glyph to read its
-romanized Nya. One system, used everywhere from headings to body text.
+romanized Nya. The same script is used for headings and body text.
 
 ## Numbers: a cat has four paws, so Nya counts in base 4
 
@@ -168,7 +167,7 @@ number is a row of paws (most significant on the left). Spoken digits are
 ```
 
 `numberToNya(n)` gives the spoken form; in the cat script a number renders as
-paw-print glyphs. It is a real positional base-4 system, not a tally.
+paw-print glyphs. It is a positional base-4 system.
 
 ## Sound symbolism
 
