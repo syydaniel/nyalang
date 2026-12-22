@@ -1,220 +1,59 @@
-# Nya · 猫猫语
+# 猫猫语 Nya
 
-A small **constructed cat language**: an invented lexicon, a light regular
-grammar, and one unified writing system where **every word is a single cat**.
-Each cat's anatomy encodes the word, sound and meaning together. Type English,
-get Nya, render it as rows of cats.
+<!-- series:head 由 syydaniel/skills 生成，请到那边改 -->
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/syydaniel/syydaniel/main/assets/banner/nyalang-dark.svg"><img src="https://raw.githubusercontent.com/syydaniel/syydaniel/main/assets/banner/nyalang-light.svg" width="100%" alt="猫猫语：我造的一门猫的语言"></picture>
+<!-- /series:head -->
 
-Built as the playful "猫猫语" mode for [syydaniel.github.io](https://syydaniel.github.io),
-extracted here as a standalone language system.
+[English](README.en.md)
 
-![Nya: every word is one cat-sigil](demo/preview-sigils.png)
+猫猫语是我造的一门语言，一个词写出来就是一只猫。
 
-**[Open the translator station](demo/translate.html)**: a single HTML page that translates English to Nya (and back), renders each word as a cat-sigil,
-breaks every word down, reads it aloud, and includes the full dictionary and a
-"learn the cats" guide.
+[![翻译页：打一句英文，出来一排猫](.github/preview.jpg)](https://syydaniel.github.io/nyalang/demo/translate.html)
+
+[打开翻译页](https://syydaniel.github.io/nyalang/demo/translate.html)，打一句英文，它就变成一排猫，下面还会告诉你每只猫是怎么来的，也能念给你听。
+
+我最早是给自己的个人主页做着玩的，那边有个「猫语」模式，切过去整页的字都变成猫。后来词越加越多，就单独拿出来放在这里了。
+
+## 怎么认一只猫
+
+拿「河」来说，猫猫语念 *waro*。*wa* 是水，*ro* 是流动，会流动的水就是河。它脑门上画的也是这两个记号：一道波浪，一个箭头。
+
+这样的记号一共十六个。塑料是「做出来的、没有生命的东西」，念 *maninu*；前面加一个「小」，*pimaninu*，就是微塑料。家是「有感情的地方」，*pone*。
+
+别的地方也有讲究：
+
+- 耳朵的形状，是这个词的第一个辅音
+- 眼睛，是第一个元音
+- 胡子有几根，就有几个音节
+- 尾巴卷起来，说的是过去的事
+- 脸上划一道斜线，是「不」
+
+闭着眼睛的那只出现在句子最后，念 *nya*。每句话说完都要呼噜一声。
+
+## 说一句试试
 
 ```
-Hello! I study water and plastic.
-->  Nyao! Mi puwa miru pa puran nya.
-```
-
-## Phonology
-
-- Consonants: `m n p r w y`, plus the clusters `ny mr pr`.
-- Vowels: `a i u e o`.
-- Optional codas: `n r`.
-- Syllables are `(C)V(n/r)`; words are one to three syllables. So everything
-  sounds like a content cat: *mi, nya, purwa, miapo, ranpa, mipuran*.
-
-## Grammar
-
-Nya has its **own word order**: it is verb-final (**SOV**) with postpositive case
-particles, so the structure does not follow English. A simple clause is:
-
-```
-Subject -re   [oblique phrases]   Object -o   Verb   nya.
-
 I study water in rivers.
-->  Mi re   waro ni   wa o   puwa   nya.
-   (I SUBJ  river in   water OBJ  study  PURR)
+Mi re     waromi ni   wa o      wimi   nya.
+我（主语） 河     里   水（宾语） 研究   呼噜
 ```
 
-The rules are few and regular:
+动词放在最后，这点有点像日语。猫有四只爪子，所以数数是四进制的。6 写成四进制是 12，就念「一二」，*wun-nyu*。
 
-| Feature | Rule | Example |
-| --- | --- | --- |
-| Word order | verb-final, SOV | "I love cats" -> "mi re maumi o newo nya" |
-| Subject / object | postpositive particles `-re` / `-o` | subject **re**, object **o** |
-| Prepositions | become **post**positions | "in rivers" -> "waro **ni**" |
-| Articles | `a` / `an` / `the` are all dropped | "the world" -> "wopo" |
-| Plural | suffix `-mi` on the noun | "cat" `mau` -> "cats" `maumi` |
-| Negation | prefix `ni-` on the verb | "do not study" -> "**ni**puwa" |
-| To be | dropped; predication is juxtaposition | "the cat is big" -> "mau wo" |
-| Clause mood | a purr particle `nya` closes a sentence | "... puwa **nya**." |
-| Unknown words | productive phonetic derivation (deterministic) | "retention" -> "nimromon" |
+完整的语法、十六个记号和怎么加新词，都写在 [GRAMMAR.md](GRAMMAR.md)（英文）。也可以直接翻[词典](https://syydaniel.github.io/nyalang/demo/dictionary.html)，里面有三千二百只猫。
 
-Fragments with no verb (labels, names) keep simple analytic order.
+## 用在自己的网页里
 
-The fallback is deterministic: a given English word always derives the same Nya
-word, so the language is internally consistent even beyond the core lexicon.
-
-## Lexicon
-
-Two layers:
-
-- **Curated core**: ~90 hand-made words (pronouns, particles, common verbs, and
-  the vocabulary of the site: water, plastic, river, research, photography,
-  university...). See [`nya/nya.mjs`](nya/nya.mjs).
-- **Full dictionary**: **3200 words** in [`nya/lexicon.json`](nya/lexicon.json):
-  the curated core plus a broad spread of everyday English vocabulary, each
-  mapped to a unique, collision-free Nya word by the language's own phonetic
-  derivation. Regenerate with `node nya/build-lexicon.mjs`. The website
-  lazy-loads this file the first time 猫语 mode is used.
-
-All 3200 words, each rendered as one cat (browse them interactively in the demo):
-
-![The full 3200-word Nya dictionary](demo/preview-all.png)
-
-Browse the full **rendered dictionary** ([`demo/dictionary.html`](demo/dictionary.html)):
-every word as a cat-sigil with its English gloss, romanized Nya, and (where it has
-one) its radical composition. Searchable and alphabetised.
-
-A few core words:
-
-```
-i mi · we nau · you yu · the na · and pa · with wim · not nim · yes nya
-water miru · river mirun · plastic puran · microplastic mipuran · world wora
-research purwa · study puwa · photograph miapo · journey ranpa · cat mau · hello nyao
-```
-
-## The 16 semantic radicals (the meaning layer)
-
-Meaning is carried by 16 **radicals** (atoms of meaning). On a cat-sigil they are
-the mark on the cat's **forehead**, and a word can compose more than one, so the
-meaning is decipherable by logic rather than by sound.
-
-| radical | meaning | radical | meaning |
-| --- | --- | --- | --- |
-| self | self / I | place | place / ground |
-| water | water | life | life / plant |
-| flow | flow / move | change | change / time |
-| big | big / great | many | many / plural |
-| small | small | speak | speak / sound |
-| see | see / know | feel | heart / feel |
-| light | light | being | being / cat |
-| made | made / artifact | not | not / negate |
-
-Words are compositions:
-
-```
-water = water              river = water + flow        world = big + place
-see   = see                research = see + many       study = see + self
-made  = made               plastic = made + not + life
-university = place + see    microplastic = small + made + not + life
-journey = flow + self       hello = speak + feel
-```
-
-**Every** word carries a meaning. Over **900** words have a hand-curated
-composition (the examples above and hundreds more across body, kin, nature,
-animals, food, emotion, society and belief); any other word is decomposed
-automatically by `inferRadicals()` using Latin/Greek roots, derivational affixes,
-semantic fields, and a sound-symbolism fallback, so it always gets a forehead
-mark too. `hasCuratedMeaning(word)` tells the two apart. See
-[`nya/logogram.mjs`](nya/logogram.mjs).
-
-## The cat-alphabet (for names)
-
-Proper nouns are not turned into sigils; they are spelled letter-by-letter in the
-**NyaGlyph** cat-alphabet ([`font/build-cat-font.py`](font/build-cat-font.py),
-built with fontTools), where each Latin letter, digit and punctuation mark is a
-little cat: cat faces, paws, sitting / stretching / rolling cats, a paw-heart,
-fish, hearts and stars. Regenerate with:
-
-```bash
-python3 font/build-cat-font.py   # -> font/nyaglyph.woff
-```
-
-## Unified script: one cat-sigil per word
-
-Every word renders as one cat-sigil ([`nya/script.mjs`](nya/script.mjs)). The
-cat's own anatomy encodes the word, sound and meaning together:
-
-| feature | encodes |
-| --- | --- |
-| ears | onset (first consonant of the spoken Nya word) |
-| eyes | the word's first vowel (a i u e o) |
-| whiskers | syllable count (1 to 3) |
-| forehead mark | meaning, drawn from the 16 semantic radicals |
-| closed-eye purring cat | the clause-final particle `nya` |
-
-So *miru* "water" is a cat with m ears, "i" eyes, two whiskers and a little wave
-on its forehead. Proper nouns and names are not turned into sigils: they stay
-spelled in the cat-alphabet (the NyaGlyph font), a separate register, the way
-mixed scripts use a syllabary for foreign names. Hover any glyph to read its
-romanized Nya. The same script is used for headings and body text.
-
-## Numbers: a cat has four paws, so Nya counts in base 4
-
-Nya is **quaternary**. Each digit (0-3) is one paw holding 0 to 3 toe-beans, and a
-number is a row of paws (most significant on the left). Spoken digits are
-`pim wun nyu pri` (0 1 2 3):
-
-```
-1 = wun          4 = wun-pim      (1,0)
-2 = nyu          6 = wun-nyu      (1,2)
-3 = pri          9 = nyu-wun      (2,1)
-```
-
-`numberToNya(n)` gives the spoken form; in the cat script a number renders as
-paw-print glyphs. It is a positional base-4 system.
-
-## Sound symbolism
-
-The vowel of a root leans on its meaning: **small / self** ride the high front
-vowel *i* (`mi` self, `pi` small, `wi` see), **big / open** ideas take the back
-round *o/a* (`wo` big, `wa` water, `po` place). So a word often *sounds* like its
-size, and the cat-sigil's eyes (which encode that vowel) echo it.
-
-## Culture
-
-Nya is cat-centred. Its radicals are the things that matter to a cat: *self,
-beings, water, light, warmth (feel), place and territory, food and growth
-(life), seeing, and change*. There is no indefinite article (a cat does not
-count what it has not yet caught); plurals are a soft afterthought (`-mi`); and
-every sincere utterance ends in a **purr** (`nya`). Speech radiates outward, the
-way a purr fills a room.
-
-## Usage
+没有发到 npm，把 `nya/` 这个文件夹拷过去就能用，不需要装别的东西：
 
 ```js
-import { translate } from 'nyalang';            // or './nya/nya.mjs'
-translate('Research journey');                   // "Purwa ranpa"
-
+import { translate } from './nya/nya.mjs';
 import { renderCatText } from './nya/script.mjs';
-renderCatText('Research journey');               // -> a row of cat-sigils (SVG)
+
+translate('Research journey');       // "Romi o wimu"
+renderCatText('Research journey');   // 一排猫，SVG
 ```
 
-## Demo
+想在自己电脑上看演示页，在仓库里跑 `npm run demo`，再打开 `http://localhost:8080/demo/`。
 
-```bash
-npm run demo   # python3 -m http.server 8080, then open /demo/
-```
-
-## Structure
-
-```
-nya/nya.mjs            # core lexicon + grammar + translator (spoken Nya)
-nya/lexicon.json       # the full 3200-word dictionary (generated)
-nya/build-lexicon.mjs  # dictionary generator (core + everyday vocabulary)
-nya/logogram.mjs       # the 16 semantic radicals (forehead-mark layer)
-nya/script.mjs         # the unified cat-sigil script (one cat per word)
-font/build-cat-font.py # the cat-alphabet font generator (fontTools)
-font/nyaglyph.woff     # the built font (used for names)
-demo/index.html        # live translator: cat-sigils + radical legend
-demo/dictionary.html   # the rendered, searchable dictionary (every word)
-```
-
-## License
-
-MIT. Have fun. 🐾
+许可是 MIT。

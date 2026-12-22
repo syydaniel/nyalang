@@ -224,7 +224,7 @@ export function analyze(token) {
 // Nya is verb-final (SOV) and uses postpositive case particles, so the structure
 // does not follow the English source. A simple sentence becomes:
 //     Subject -re   [oblique phrases]   Object -o   Verb   nya.
-// "I study water in rivers" -> "mi re waro ni wa o puwa nya."
+// "I study water in rivers" -> "mi re waromi ni wa o wimi nya."
 //   (i SUBJ  rivers in  water OBJ  study PURR)
 // Prepositions become POSTpositions; articles drop; adjectives keep their place.
 // Fragments with no verb (most UI labels, names) fall back to analytic order.
@@ -294,7 +294,7 @@ function parseClause(words) {
   if (vi === -1 && ci !== -1) return [...npTokens(words.slice(0, ci)), ...npTokens(words.slice(ci + 1))];
   if (vi === -1) return npTokens(words); // no verb: analytic NP order
   const neg = words.some((w) => NEGW.has(w.toLowerCase()));
-  const subj = words.slice(0, vi).filter((w) => !AUX.has(w.toLowerCase()));
+  const subj = words.slice(0, vi).filter((w) => !AUX.has(w.toLowerCase()) && !NEGW.has(w.toLowerCase()));
   const { dobj, obliques } = splitObject(words.slice(vi + 1));
   const out = [];
   const s = npTokens(subj);
@@ -302,7 +302,12 @@ function parseClause(words) {
   for (const ob of obliques) out.push(...ob);
   const o = npTokens(dobj);
   if (o.length) { out.push(...o, partToken(PARTICLE.obj)); }
-  out.push(contentToken(words[vi], neg ? { neg: true } : null));
+  // third-person -s is agreement, not a plural: "studies" -> study -> "wimi"
+  let vw = words[vi];
+  if (/s$/i.test(vw) && !VERBS.has(vw.toLowerCase())) { const b = verbRoot(vw); vw = isRoot(b) ? b : b + 'e'; }
+  const verb = contentToken(vw, neg ? { neg: true } : null);
+  if (neg) verb.nya = AFFIX.neg + verb.nya; // "do not study" -> "niwimi"
+  out.push(verb);
   return out;
 }
 
