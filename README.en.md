@@ -38,7 +38,7 @@ Mi re   waromi ni   wa o        wimi   nya.
 I SUBJ  rivers in   water OBJ   study  purr
 ```
 
-The verb comes last. Cats have four paws, so Nya counts in base 4. Six is 12 in base 4, so you say "one two", *wun-nyu*.
+The verb comes last. Cats have four paws, so Nya counts in base 4. There 6 is written 12, so you say "one two", *wun-nyu*.
 
 The full grammar, all sixteen marks and how to add words are in [GRAMMAR.md](GRAMMAR.md). There is also a [dictionary](https://syydaniel.github.io/nyalang/demo/dictionary.html) with 3,200 cats in it.
 
